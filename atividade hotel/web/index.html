@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel - Cadastro de Quartos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Hotel</h1>
+        <button onclick="abrirModal()">+ Novo Quarto</button>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Número do Quarto</th>
+                    <th>Tipo do Quarto</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="dados"></tbody>
+        </table>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+
+            <h2>Novo Quarto</h2>
+
+            <input
+                type="number"
+                id="numero"
+                placeholder="Número do quarto"
+                required
+            >
+
+            <input
+                type="text"
+                id="tipo"
+                placeholder="Tipo do quarto"
+                required
+            >
+
+            <div class="modal-buttons">
+                <button onclick="salvarQuarto()">Salvar</button>
+                <button onclick="fecharModal()">Cancelar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Reservas -->
+    <div id="modalReserva" class="modal">
+        <div class="modal-content modal-reserva">
+
+            <h2>Reservas do Quarto</h2>
+
+            <p id="infoQuarto"></p>
+
+            <input
+                type="text"
+                id="hospede"
+                placeholder="Nome do hóspede"
+            >
+
+            <input
+                type="date"
+                id="entrada"
+            >
+
+            <input
+                type="date"
+                id="saida"
+            >
+
+            <div class="modal-buttons">
+                <button onclick="salvarReserva()">
+                    Cadastrar Reserva
+                </button>
+
+                <button onclick="fecharReserva()">
+                    Fechar
+                </button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Hóspede</th>
+                        <th>Entrada</th>
+                        <th>Saída</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dadosReservas"></tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
